@@ -1,0 +1,11 @@
+{
+  "grid" : "2.5m",
+  "cols" : 8640,
+  "rows" : 4320,
+  "location" : "World",
+  "wktLocation" : "POLYGON((-180 90, 180 90, 180 -90, -180 -90, -180 90))",
+  "commentEN" : "World-wide grid composed of 2.5-minute cells",
+  "commentES" : "Malla mundial compuesta de celdas de 2.5 minutos",
+  "elevRaster" : "./rasters/wc2.1_${grid}_elev.tif",
+  "outFile" : "./out/grid_${grid}.ttl"
+}

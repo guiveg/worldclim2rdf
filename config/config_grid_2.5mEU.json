@@ -1,0 +1,17 @@
+{
+  "grid" : "2.5m",
+  "cols" : 8640,
+  "rows" : 4320,
+  "bbox" : {
+  	"north": 450,
+  	"south": 1496,
+  	"west": 3728,
+  	"east": 5285
+  },
+  "location": "Europe",
+  "wktLocation" : "POLYGON((-24.612122 71.203477, 40.270386 71.203477, 40.270386 27.62639, -24.612122 27.62639, -24.612122 71.203477))",
+  "commentEN" : "European grid composed of 2.5-minute cells",
+  "commentES" : "Malla europea compuesta de celdas de 2,5 minutos",
+  "elevRaster" : "./rasters/wc2.1_${grid}_elev.tif",
+  "outFile" : "./out/grid_${grid}EU.ttl"
+}

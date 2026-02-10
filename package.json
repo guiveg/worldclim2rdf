@@ -1,0 +1,15 @@
+{
+  "type": "module",
+  "dependencies": {
+    "gdal-async": "^3.11.5",
+    "mathjs": "^15.0.0",
+    "minimist": "^1.2.8",
+    "mustache": "^4.2.0",
+    "underscore": "^1.13.7"
+  },
+  "scripts": {
+    "generate": "node grid_generator.js",
+    "raster": "node raster_generator.js",
+    "eval": "node eval_worldclim.js"
+  }
+}

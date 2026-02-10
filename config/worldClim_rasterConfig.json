@@ -1,0 +1,333 @@
+{
+	 "outMetadataFile" : "./out/raster_metadata.ttl",
+  	 "raso" : "http://raster.gsic.uva.es/ontology/",
+	 "grids" : [ "10m", "5m", "2.5m", "30s" ],
+	 "wgrids" : [ "10m", "5m", "2.5m" ],
+	 "gridConfigs" : {
+		"10m": {
+			"columns": 2160,
+			"rows": 1080,
+			"cellHeight": 0.16666667,
+			"cellWidth": 0.16666667
+		},
+		"5m": {
+			"columns": 4320,
+			"rows": 2160,
+			"cellHeight": 0.08333333,
+			"cellWidth": 0.08333333
+		},
+		"2.5m": {
+			"columns": 8640,
+			"rows": 4320,
+			"cellHeight": 0.04166667,
+			"cellWidth": 0.04166667
+		},
+		"30s": {
+			"columns": 43200,
+			"rows": 21600,
+			"cellHeight": 0.00833333,
+			"cellWidth": 0.00833333
+		}
+	 },
+	 "months": [ "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12" ],
+	 "monthIndexes" : { 
+	 	"01" : 0, "02" : 1, "03" : 2, "04" : 3, "05" : 4, "06" : 5, 
+	 	"07" : 6, "08" : 7, "09" : 8, "10" : 9, "11" : 10 , "12" : 11
+	 },
+	 "vars" : [ "tmax", "tmin", "tavg", "prec", "srad", "wind", "vapr", "BIO1", "BIO2", "BIO3", 
+	 			"BIO4", "BIO5", "BIO6", "BIO7", "BIO8", "BIO9", "BIO10", "BIO11", "BIO12", 
+	 			"BIO13", "BIO14", "BIO15", "BIO16", "BIO17", "BIO18", "BIO19" ],
+	 "wvars" : [ "tmax", "tmin", "prec" ],	 
+	 "varConfigs" : {
+		"tmax": {
+		  "descES": "Temperatura máxima" ,
+		  "descEN": "Maximum temperature",
+		  "unit": "ºC",
+		  "yearVar": false,
+		  "varDirPath": "tmax",
+		  "varLabPath": "tmax"
+		},
+		"tmin": {
+		  "descES": "Temperatura mínima" ,
+		  "descEN": "Minimum temperature",
+		  "unit": "ºC",
+		  "yearVar": false,
+		  "varDirPath": "tmin",
+		  "varLabPath": "tmin"
+		},
+		"tavg": {
+		  "descES": "Temperatura media" ,
+		  "descEN": "Average temperature",
+		  "unit": "ºC",
+		  "yearVar": false,
+		  "varDirPath": "tavg",
+		  "varLabPath": "tavg"
+		},
+		"prec": {
+		  "descES": "Precipitaciones" ,
+		  "descEN": "Precipitation",
+		  "unit": "mm",
+		  "yearVar": false,
+		  "varDirPath": "prec",
+		  "varLabPath": "prec"
+		},
+		"srad": {
+		  "descES": "Radiación solar" ,
+		  "descEN": "Solar radiation",
+		  "unit": "kJ m⁻² day⁻¹",
+		  "yearVar": false,
+		  "varDirPath": "srad",
+		  "varLabPath": "srad"
+		},
+		"wind": {
+		  "descES": "Velocidad del viento" ,
+		  "descEN": "Wind speed",
+		  "unit": "m s⁻¹",
+		  "yearVar": false,
+		  "varDirPath": "wind",
+		  "varLabPath": "wind"
+		},
+		"vapr": {
+		  "descES": "Water vapor pressure" ,
+		  "descEN": "Presión de vapor de agua",
+		  "unit": "kPa",
+		  "yearVar": false,
+		  "varDirPath": "vapr",
+		  "varLabPath": "vapr"
+		},
+		"BIO1": {
+		  "descES": "Temperatura media anual" ,
+		  "descEN": "Annual mean temperature",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_1",
+		  "bioIndex": 1
+		},
+		"BIO2": {
+		  "descES": "Rango medio de temperatura diurna (media mensual de (temp max - temp min))" ,
+		  "descEN": "Mean diurnal range (mean of monthly (max temp - min temp))",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_2",
+		  "bioIndex": 2
+		},
+		"BIO3": {
+		  "descES": "Isotermalidad (BIO2/BIO7) (×100)" ,
+		  "descEN": "Isothermality (BIO2/BIO7) (×100)",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_3",
+		  "bioIndex": 3
+		},
+		"BIO4": {
+		  "descES": "Estacionalidad de la temperatura (desviación estándar ×100)" ,
+		  "descEN": "Temperature seasonality (standard deviation ×100)",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_4",
+		  "bioIndex": 4
+		},
+		"BIO5": {
+		  "descES": "Temperatura máxima del mes más cálido" ,
+		  "descEN": "Max temperature of warmest month",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_5",
+		  "bioIndex": 5
+		},
+		"BIO6": {
+		  "descES": "Temperatura mínima del mes más frío" ,
+		  "descEN": "Min temperature of coldest month",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_6",
+		  "bioIndex": 6
+		},
+		"BIO7": {
+		  "descES": "Rango anual de temperatura (BIO5-BIO6)" ,
+		  "descEN": "Temperature annual range (BIO5-BIO6)",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_7",
+		  "bioIndex": 7
+		},
+		"BIO8": {
+		  "descES": "Temperatura media del trimestre más húmedo" ,
+		  "descEN": "Mean temperature of wettest quarter",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_8",
+		  "bioIndex": 8
+		},
+		"BIO9": {
+		  "descES": "Temperatura media del trimestre más seco" ,
+		  "descEN": "Mean temperature of driest quarter",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_9",
+		  "bioIndex": 9
+		},
+		"BIO10": {
+		  "descES": "Temperatura media del trimestre más cálido" ,
+		  "descEN": "Mean temperature of warmest quarter",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_10",
+		  "bioIndex": 10
+		},
+		"BIO11": {
+		  "descES": "Temperatura media del trimestre más frío" ,
+		  "descEN": "Mean temperature of coldest quarter",
+		  "unit": "ºC",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_11",
+		  "bioIndex": 11
+		},
+		"BIO12": {
+		  "descES": "Precipitaciones anuales" ,
+		  "descEN": "Annual precipitation",
+		  "unit": "mm",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_12",
+		  "bioIndex": 12
+		},
+		"BIO13": {
+		  "descES": "Precipitaciones del mes más húmedo" ,
+		  "descEN": "Precipitation of wettest month",
+		  "unit": "mm",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_13",
+		  "bioIndex": 13
+		},
+		"BIO14": {
+		  "descES": "Precipitaciones del mes más seco" ,
+		  "descEN": "Precipitation of driest month",
+		  "unit": "mm",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_14",
+		  "bioIndex": 14
+		},
+		"BIO15": {
+		  "descES": "Estacionalidad de las precipitaciones (coeficiente de variación)" ,
+		  "descEN": "Precipitation seasonality (coefficient of variation)",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_15",
+		  "bioIndex": 15
+		},
+		"BIO16": {
+		  "descES": "Precipitaciones del trimestre más húmedo" ,
+		  "descEN": "Precipitation of wettest quarter",
+		  "unit": "mm",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_16",
+		  "bioIndex": 16
+		},
+		"BIO17": {
+		  "descES": "Precipitaciones del trimestre más seco" ,
+		  "descEN": "Precipitation of driest quarter",
+		  "unit": "mm",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_17",
+		  "bioIndex": 17
+		},
+		"BIO18": {
+		  "descES": "Precipitaciones del trimestre más cálido" ,
+		  "descEN": "Precipitation of warmest quarter",
+		  "unit": "mm",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_18",
+		  "bioIndex": 18
+		},
+		"BIO19": {
+		  "descES": "Precipitaciones del trimestre más frío" ,
+		  "descEN": "Precipitation of coldest quarter",
+		  "unit": "mm",
+		  "yearVar": true,
+		  "varDirPath": "bio",
+		  "varLabPath": "bio_19",
+		  "bioIndex": 19
+		}
+	 },
+	 "climateRasters" : [
+		 {
+		 	"iri" : "http://climate.gsic.uva.es/data/Raster_{{grid}}_{{variable}}_c1970-2000",
+		 	"label" : "Raster_{{grid}}_{{variable}}_c1970-2000",
+		 	"commentEN" : "Climate raster for grid {{grid}} and variable {{variable}} (1970-2000)",
+		 	"commentES" : "Raster climático para la malla {{grid}} y la variable {{variable}} (1970-2000)",
+			"grids" : "grids",
+			"vars" : "vars",
+			"startYear" : 1970,
+			"endYear" : 2000,
+			"location" : "World",
+			"creator" : "WorldClim",
+			"version" : 2.1,
+			"pixelize" : [
+				{
+					"grid" : "10m",
+					"vars" : [ "tmax", "tmin", "tavg", "prec", "BIO1", "BIO12" ]
+				},
+				{
+					"grid" : "2.5m",
+					"vars" : [ "tmax", "tmin", "tavg", "prec", "BIO1", "BIO12" ],
+					"bbox" : {
+  						"north": 450,
+  						"south": 1496,
+  						"west": 3728,
+  						"east": 5285
+  					}
+				}
+			],
+			"pathTemplateIn": "./rasters/wc2.1_{{grid}}_{{varConfig.varDirPath}}/wc2.1_{{grid}}_{{varConfig.varLabPath}}{{^varConfig.yearVar}}_{{month}}{{/varConfig.yearVar}}.tif",
+			"pathTemplateOut" : "./out/raster_{{grid}}_{{variable}}_c1970-2000.ttl"
+		 }
+	 ],
+	 "decades" : [ 
+	 	{ "start" : 1950, "end" : 1959}, { "start" : 1960, "end" : 1969}, { "start" : 1970, "end" : 1979}, 
+	 	{ "start" : 1980, "end" : 1989}, { "start" : 1990, "end" : 1999}, { "start" : 2000, "end" : 2009}, 
+	 	{ "start" : 2010, "end" : 2019}, { "start" : 2020, "end" : 2024}
+	 ],
+	 "weatherRasters" : [
+		 {
+		 	"iri" : "http://climate.gsic.uva.es/data/Raster_{{grid}}_{{variable}}_w{{year}}",
+		 	"label" : "Raster_{{grid}}_{{variable}}_w{{year}}",
+		 	"commentEN" : "Weather raster for grid {{grid}} and variable {{variable}} ({{year}})",
+		 	"commentES" : "Raster metereológico para la malla {{grid}} y la variable {{variable}} ({{year}})",
+			"grids" : "wgrids",
+			"vars" : "wvars",
+			"startYear" : 1951,
+			"endYear" : 2024,
+			"decades" : "decades",
+			"location" : "World",
+			"creator" : "CRU-TS",
+			"version" : 4.09,
+			"pixelize" : [
+				{
+					"grid" : "10m",
+					"vars" : [ "tmax", "tmin", "prec" ],
+					"decades" : [
+						{ "start" : 2020, "end" : 2024, "years" : [ 2020, 2024 ] }					
+					]
+				}
+			],
+			"pathTemplateIn": "./rasters/wc2.1_cruts4.09_{{grid}}_{{variable}}_{{decade.start}}-{{decade.end}}/wc2.1_cruts4.09_{{grid}}_{{variable}}_{{year}}-{{month}}.tif",
+			"pathTemplateOut" : "./out/raster_{{grid}}_{{variable}}_w{{year}}.ttl"
+		 }
+	 ],
+	 "pathTemplateElev" : "./rasters/wc2.1_{{grid}}_elev.tif"
+}

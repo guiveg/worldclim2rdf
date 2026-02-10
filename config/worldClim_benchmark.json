@@ -1,0 +1,146 @@
+{
+	"APIs" : [
+		{
+			"id" : "Materialized API",
+			"api": "http://localhost:8888/apis/worldclim",
+			"auth": "Bearer AUTH_TOKEN",
+			"clean": {
+				"path" : "/cleanCache",
+				"user" : "USER",
+				"password" : "PASSWORD"
+			}
+		},
+		{
+			"id" : "Virtual API",
+			"api": "http://localhost:8008/apis/worldclim",
+			"auth": "Bearer AUTH_TOKEN",
+			"clean": {
+				"path" : "/cleanCache",
+				"user" : "USER",
+				"password" : "PASSWORD"
+			}
+		}
+	],
+	"requests" : [
+		{
+			"id" : "Q-grids",
+			"desc" : "Grids",
+			"path" : "/query?id=grids"
+		},
+		{
+			"id" : "Q-variables",
+			"desc" : "Variables",
+			"path" : "/query?id=variables"
+		},
+		{
+			"id" : "Q-rasters-0",
+			"desc" : "Climate rasters for the 10m grid and variables prec and tmax",
+			"path" : "/query?id=rasters&isClimate=true&grid=http://climate.gsic.uva.es/data/Grid_10m&var=http://climate.gsic.uva.es/data/Variable_prec&var=http://climate.gsic.uva.es/data/Variable_tmax"
+		},
+		{
+			"id" : "Q-rasters-1",
+			"desc" : "Weather rasters in 2020",
+			"path" : "/query?id=rasters&isWeather=true&year=2020"
+		},
+		{
+			"id" : "Q-cellofpoint",
+			"desc" : "Cells containing a point (Valladolid)",
+			"path" : "/query?id=cellofpoint&lat=41.65518&lng=-4.72372"
+		},
+		{
+			"id" : "Q-cellofpointGEO",
+			"desc" : "Cell of the 10m grid containing a point (Tokyo)",
+			"path" : "/query?id=cellofpointGEO&grid=http://climate.gsic.uva.es/data/Grid_10m&lat=35.6528&lng=139.8395"
+		},
+		{
+			"id" : "Q-cellsinbox",
+			"desc" : "Cells with centroids inside a bounding box (surroundings of Venice) with a limit of 1000",
+			"path" : "/query?id=cellsinbox&north=45.595322&south=45.275322&west=12.16769&east=12.48769&limit=1000"
+		},
+		{
+			"id" : "Q-cellsinboxGEO",
+			"desc" : "Cells of the 10m grid with centroids inside a bounding box (surroundings of Chicago)",
+			"path" : "/query?id=cellsinboxGEO&grid=http://climate.gsic.uva.es/data/Grid_10m&north=42.035562&south=41.715562&west=-87.784421&east=-87.464421"
+		},
+		{
+			"id" : "Q-cellsinpolygonGEO",
+			"desc" : "Cells with centroids inside a polygon (surroundings of Valladolid) with a limit of 1000",
+			"path" : "/query?id=cellsinpolygonGEO&limit=1000&polygon=POLYGON((-4.833984 41.781553, -5.057831 41.700602, -5.097656 41.563059, -5.046844 41.451991, -4.883423 41.46537, -5.008392 41.521945, -5.034485 41.624682, -4.921875 41.690348, -4.913635 41.54045, -4.599152 41.458166, -4.380798 41.591824, -4.754333 41.527086, -4.860077 41.658549, -4.692535 41.727255, -4.621124 41.596959, -4.406891 41.682143, -4.479675 41.808173, -4.66507 41.775408, -4.86557 41.864447, -4.833984 41.781553))"
+		},
+		{
+			"id" : "Q-pixelsofapoint",
+			"desc" : "Climate pixels of the 10m grid containing a point (Sidney) with variables prec, tmin, tmax, and BIO1",
+			"path" : "/query?id=pixelsofapoint&isClimate=true&grid=http://climate.gsic.uva.es/data/Grid_10m&lat=-33.854816&lng=151.216454&var=http://climate.gsic.uva.es/data/Variable_prec&var=http://climate.gsic.uva.es/data/Variable_tmin&var=http://climate.gsic.uva.es/data/Variable_tmax&var=http://climate.gsic.uva.es/data/Variable_BIO1"
+		},
+		{
+			"id" : "Q-pixelsofapointGEO",
+			"desc" : "Weather pixels referred to 2024 containing a point (Athens)",
+			"path" : "/query?id=pixelsofapointGEO&isWeather=true&year=2024&lat=37.97945&lng=23.71622"
+		},
+		{
+			"id" : "Q-pixelsinbox",
+			"desc" : "Climate pixels of the 10m grid with centroids inside a bounding box (surroundings of Cuzco)",
+			"path" : "/query?id=pixelsinbox&isClimate=true&grid=http://climate.gsic.uva.es/data/Grid_10m&north=-13.364514&south=-13.684514&west=-72.131436&east=-71.811436"
+		},
+		{
+			"id" : "Q-pixelsinboxGEO",
+			"desc" : "Pixels with centroids inside a bounding box (surroundings of Tokyo) for Raster_10m_prec_w2020 and Raster_10m_tmin_w2020",
+			"path" : "/query?id=pixelsinboxGEO&north=35.8128&south=35.4928&west=139.6795&east=139.9995&raster=http://climate.gsic.uva.es/data/Raster_10m_prec_w2020&raster=http://climate.gsic.uva.es/data/Raster_10m_tmin_w2020"
+		},
+		{
+			"id" : "Q-pixelsinpolygonGEO",
+			"desc" : "Pixels with centroids inside a polygon (surroundings of Oslo) with a limit of 100 and an offset of 100",
+			"path" : "/query?id=pixelsinpolygonGEO&limit=100&offset=100&polygon=POLYGON((10.491943 59.822732, 10.610046 59.898581, 10.743256 59.884803, 10.718536 59.788198, 10.91217 59.787507, 10.92453 59.937816, 10.765228 59.993492, 10.557861 59.983189, 10.420532 59.932312, 10.388947 59.822042, 10.491943 59.822732))"
+		},
+		{
+			"id" : "R-Grid",
+			"desc" : "Grid 10m",
+			"path" : "/resource?id=Grid&iri=http://climate.gsic.uva.es/data/Grid_10m"
+		},
+		{
+			"id" : "R-Cell-0",
+			"desc" : "Cells of Madrid at 10m, 5m, 2.5m, and 30s",
+			"path" : "/resources?id=Cell&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Cell_10m_r297c1057&iris=p:Cell_5m_r594c2115&iris=p:Cell_2.5m_r1189c4231&iris=p:Cell_30s_r5949c21155"
+		},
+		{
+			"id" : "R-Cell-1",
+			"desc" : "Cells of Oslo, Valladolid, Sidney, and Tokio at 10m",
+			"path" : "/resources?id=Cell&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Cell_10m_r180c1144&iris=p:Cell_10m_r290c1051&iris=p:Cell_10m_r743c1987&iris=p:Cell_10m_r326c1919"
+		},
+		{
+			"id" : "R-Variable",
+			"desc" : "Variables prec, tmax, tmin, BIO1, and BIO12",
+			"path" : "/resources?id=Variable&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Variable_prec&iris=p:Variable_tmax&iris=p:Variable_tmin&iris=p:Variable_BIO1&iris=p:Variable_BIO12"
+		},		
+		{
+			"id" : "R-Raster-0",
+			"desc" : "Raster_2.5m_prec_c1970-2000, Raster_2.5m_tmin_c1970-2000 and Raster_2.5m_BIO1_c1970-2000",
+			"path" : "/resources?id=Raster&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Raster_2.5m_prec_c1970-2000&iris=p:Raster_2.5m_tmin_c1970-2000&iris=p:Raster_2.5m_BIO1_c1970-2000"
+		},
+		{
+			"id" : "R-Raster-1",
+			"desc" : "Raster_10m_prec_w2020, Raster_10m_tmax_w2020, and Raster_10m_tmin_w2020",
+			"path" : "/resources?id=Raster&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Raster_10m_prec_w2020&iris=p:Raster_10m_tmax_w2020&iris=p:Raster_10m_tmin_w2020"
+		},
+		{
+			"id" : "R-Band",
+			"desc" : "Band_10m_prec_01_w2020, Band_10m_tmax_07_w2024, Band_2.5m_tavg_02_c1970-2000, and Band_2.5m_BIO1_c1970-2000",
+			"path" : "/resources?id=Band&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Band_10m_prec_01_w2020&iris=p:Band_10m_tmax_07_w2024&iris=p:Band_2.5m_tavg_02_c1970-2000&iris=p:Band_2.5m_BIO1_c1970-2000"
+		},		
+		{
+			"id" : "R-Pixel-0",
+			"desc" : "Climate pixels of Madrid at 10m, 5m, 2.5m, and 30s for tmin and tmax",			
+			"path" : "/resources?id=Pixel&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Pixel_10m_r297c1057_tmin_c1970-2000&iris=p:Pixel_10m_r297c1057_tmax_c1970-2000&iris=p:Pixel_5m_r594c2115_tmin_c1970-2000&iris=p:Pixel_5m_r594c2115_tmax_c1970-2000&iris=p:Pixel_2.5m_r1189c4231_tmin_c1970-2000&iris=p:Pixel_2.5m_r1189c4231_tmax_c1970-2000&iris=p:Pixel_30s_r5949c21155_tmin_c1970-2000&iris=p:Pixel_30s_r5949c21155_tmax_c1970-2000"
+		},
+		{
+			"id" : "R-Pixel-1",
+			"desc" : "Climate pixels of Tokyo at 10m for tmin, tavg, tmax, and prec",
+			"path" : "/resources?id=Pixel&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Pixel_10m_r326c1919_tmin_c1970-2000&iris=p:Pixel_10m_r326c1919_tavg_c1970-2000&iris=p:Pixel_10m_r326c1919_tmax_c1970-2000&iris=p:Pixel_10m_r326c1919_prec_c1970-2000"
+		},
+		{
+			"id" : "R-Pixel-2",
+			"desc" : "Weather pixels of Athens at 10m in 2020 and 2024 for prec, tmin, and tmax",
+			"path" : "/resources?id=Pixel&ns=http://climate.gsic.uva.es/data/&nspref=p&iris=p:Pixel_10m_r312c1222_prec_w2020&iris=p:Pixel_10m_r312c1222_prec_w2024&iris=p:Pixel_10m_r312c1222_tmin_w2020&iris=p:Pixel_10m_r312c1222_tmin_w2024&iris=p:Pixel_10m_r312c1222_tmax_w2020&iris=p:Pixel_10m_r312c1222_tmax_w2024"	
+		}	
+	]
+}
