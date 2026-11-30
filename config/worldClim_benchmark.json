@@ -89,8 +89,8 @@
 		},
 		{
 			"id" : "Q-pixelsinpolygonGEO",
-			"desc" : "Pixels with centroids inside a polygon (surroundings of Oslo) with a limit of 100 and an offset of 100",
-			"path" : "/query?id=pixelsinpolygonGEO&limit=100&offset=100&polygon=POLYGON((10.491943 59.822732, 10.610046 59.898581, 10.743256 59.884803, 10.718536 59.788198, 10.91217 59.787507, 10.92453 59.937816, 10.765228 59.993492, 10.557861 59.983189, 10.420532 59.932312, 10.388947 59.822042, 10.491943 59.822732))"
+			"desc" : "Pixels with centroids inside a polygon (surroundings of Oslo) with a limit of 500",
+			"path" : "/query?id=pixelsinpolygonGEO&limit=500&polygon=POLYGON((10.491943 59.822732, 10.610046 59.898581, 10.743256 59.884803, 10.718536 59.788198, 10.91217 59.787507, 10.92453 59.937816, 10.765228 59.993492, 10.557861 59.983189, 10.420532 59.932312, 10.388947 59.822042, 10.491943 59.822732))"
 		},
 		{
 			"id" : "R-Grid",
