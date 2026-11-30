@@ -4,6 +4,7 @@ import minimist from 'minimist';
 import _ from 'underscore';
 import { performance } from 'node:perf_hooks';
 import { mean, std } from 'mathjs';
+import { writeFileSync } from 'node:fs';
 
 
 // Parseo los argumentos con minimist
@@ -77,6 +78,11 @@ for (let iter = 0; iter < iters; iter++) {
 				resel.ok = true;
 				resel.millis.push(etime);
 				resel.bytes = cad.length;
+				
+				// las respuestas son deterministas: conservo solo la primera
+				if (iter === 0)
+					resel.sample = datos;
+				
 				if (verbose)
 					console.log(" -> request OK", etime, "ms");
 			} 
@@ -91,6 +97,8 @@ for (let iter = 0; iter < iters; iter++) {
 }
 
 console.log("\n*** FIN EVALUACIÓN ***");
+
+validateResults();
 
 console.log("\n*** CSV RESULTADOS ***\n");
 
@@ -151,4 +159,89 @@ async function cleanAPI(api) {
 		console.error(`${api.id} Falló el borrado de la caché de la API`, response);
 		process.exit(1);
 	}
+}
+
+
+// compara una vez los resultados de dos APIs sobre el mismo dataset
+function validateResults() {
+	const apis = config.APIs.map(api => api.id);
+	if (!apis || apis.length !== 2)
+		return;
+
+	const [api1, api2] = apis;
+	let matches = 0;
+	let mismatches = 0;
+
+	console.log(`\n*** VALIDACIÓN RESULTADOS: ${api1} VS ${api2} ***\n`);
+
+	for (const req of config.requests) {
+		const res1 = results[api1]?.[req.id];
+		const res2 = results[api2]?.[req.id];
+
+		if (!res1?.ok || !res2?.ok || res1.sample === undefined ||
+				res2.sample === undefined) {
+			console.log(`${req.id}: ERROR - respuesta no disponible`);
+			mismatches++;
+			continue;
+		}
+
+		const equal =
+			JSON.stringify(normalize(res1.sample)) ===
+			JSON.stringify(normalize(res2.sample));
+
+		if (equal) {
+			console.log(`${req.id}: OK`);
+			matches++;
+		}
+		else {
+			console.log(`${req.id}: DIFFERENT`);
+			mismatches++;
+			
+			const norm1 = normalize(res1.sample);
+			const norm2 = normalize(res2.sample);
+
+			writeFileSync(
+				`diff_${req.id}_${api1}.json`,
+				JSON.stringify(norm1, null, 2)
+			);
+			writeFileSync(
+				`diff_${req.id}_${api2}.json`,
+				JSON.stringify(norm2, null, 2)
+			);
+		}
+	}
+
+	console.log(`\nCoincidentes: ${matches}`);
+	console.log(`Diferentes: ${mismatches}`);
+
+	if (mismatches > 0)
+		process.exitCode = 1;
+}
+
+
+// normaliza objetos y arrays para ignorar diferencias de orden
+function normalize(value) {
+	if (Array.isArray(value)) {
+		return value
+			.map(normalize)
+			.sort((a, b) =>
+				JSON.stringify(a).localeCompare(JSON.stringify(b))
+			);
+	}
+
+	if (value && typeof value === 'object') {
+		return Object.fromEntries(
+			Object.keys(value)
+				.sort()
+				.map(key => [key, normalize(value[key])])
+		);
+	}
+	
+	if (typeof value === 'string' && /^\s*(POINT|POLYGON|MULTIPOLYGON|LINESTRING)\s*\(/i.test(value))
+		return value.replace(/\s*,\s*/g, ',').trim();
+
+	if (typeof value === 'number')
+		return Math.round(value * 1e9) / 1e9;
+
+	return value;
 }
