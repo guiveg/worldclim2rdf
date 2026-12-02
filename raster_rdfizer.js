@@ -3,7 +3,6 @@ import { access, readFile, stat } from 'node:fs/promises';
 import { resolve, isAbsolute } from 'node:path';
 import minimist from 'minimist';
 import mustache from 'mustache';
-//import { fromArrayBuffer } from 'geotiff';
 import gdal from 'gdal-async';
 import { createWriteStream } from 'node:fs';
 import { once } from 'node:events';
@@ -369,7 +368,7 @@ for (const cr of cobj.climateRasters) {
 						}
 					}
 					// cierro el píxel
-					pixel += `\n  raso:hasLocation :Cell_${pel.grid}_r${i}c${j} .
+					pixel += `\n  raso:hasCell :Cell_${pel.grid}_r${i}c${j} .
 ${riri} raso:containsPixel ${piri} .
 
 `;
@@ -506,7 +505,7 @@ for (const wr of cobj.weatherRasters) {
 								}
 							}
 							// cierro el píxel
-							pixel += `\n  raso:hasLocation :Cell_${pel.grid}_r${i}c${j} .
+							pixel += `\n  raso:hasCell :Cell_${pel.grid}_r${i}c${j} .
 ${riri} raso:containsPixel ${piri} .
 
 `;
